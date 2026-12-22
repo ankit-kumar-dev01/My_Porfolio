@@ -854,20 +854,58 @@
             transition: var(--transition);
         }
 
-        .menu-btn:hover { border-color: var(--accent); }
-        .menu-btn span { display: block; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.3s, opacity 0.2s; }
-        .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-        .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+        .menu-btn:hover {
+            border-color: var(--accent);
+        }
 
-        html { scroll-padding-top: 72px; }
+        .menu-btn span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            border-radius: 2px;
+            background: currentColor;
+            transition: transform 0.3s, opacity 0.2s;
+        }
+
+        .menu-btn[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .menu-btn[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-btn[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        html {
+            scroll-padding-top: 72px;
+        }
 
         @media (max-width: 600px) {
-            .navbar { padding: 0.7rem 1rem; gap: 0.5rem; }
-            .navbar .left { font-size: 1.15rem; white-space: nowrap; }
-            .navbar .right { gap: 0.5rem; }
-            .menu-btn { display: flex; }
-            .theme-btn { font-size: 0.78rem; padding: 0.3rem 0.65rem; }
+            .navbar {
+                padding: 0.7rem 1rem;
+                gap: 0.5rem;
+            }
+
+            .navbar .left {
+                font-size: 1.15rem;
+                white-space: nowrap;
+            }
+
+            .navbar .right {
+                gap: 0.5rem;
+            }
+
+            .menu-btn {
+                display: flex;
+            }
+
+            .theme-btn {
+                font-size: 0.78rem;
+                padding: 0.3rem 0.65rem;
+            }
 
             .navbar .right ul {
                 position: absolute;
@@ -888,11 +926,31 @@
                 transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
             }
 
-            header.nav-open .navbar .right ul { opacity: 1; visibility: visible; transform: none; }
-            .navbar .right ul li a { display: block; padding: 0.95rem 0.25rem; font-size: 1.05rem; border-bottom: 1px solid var(--border-color); }
-            .navbar .right ul li:last-child a { border-bottom: 0; }
-            .navbar .right ul li a::after { display: none; }
-            .navbar .right ul li a.active { color: var(--accent); font-weight: 700; }
+            header.nav-open .navbar .right ul {
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+            }
+
+            .navbar .right ul li a {
+                display: block;
+                padding: 0.95rem 0.25rem;
+                font-size: 1.05rem;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .navbar .right ul li:last-child a {
+                border-bottom: 0;
+            }
+
+            .navbar .right ul li a::after {
+                display: none;
+            }
+
+            .navbar .right ul li a.active {
+                color: var(--accent);
+                font-weight: 700;
+            }
 
             main {
                 padding: 0 1rem;
@@ -1085,10 +1143,25 @@
                 scroll-behavior: auto;
             }
         }
-            /* Skills: progress-bar cards (from GFinal), themed with this site's colours */
-        .filter-count { background: var(--accent-soft); font-size: 0.75rem; padding: 1px 7px; border-radius: 999px; }
-        .filter-btn.active .filter-count { background: rgba(255, 255, 255, 0.25); }
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+
+        /* Skills: progress-bar cards (from GFinal), themed with this site's colours */
+        .filter-count {
+            background: var(--accent-soft);
+            font-size: 0.75rem;
+            padding: 1px 7px;
+            border-radius: 999px;
+        }
+
+        .filter-btn.active .filter-count {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
         .skill-card {
             background: var(--bg-secondary);
             border: 1px solid var(--border-color);
@@ -1098,18 +1171,88 @@
             opacity: 0;
             transform: translateY(25px);
         }
-        .skill-card.visible { opacity: 1; transform: translateY(0); }
-        .skill-card.hidden-skill { display: none; }
-        .skill-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: 0 12px 25px var(--shadow-md); }
-        .skill-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
-        .skill-title { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.05rem; }
-        .skill-title i { font-size: 1.35rem; color: var(--accent); transition: transform 0.3s ease; }
-        .skill-card:hover .skill-title i { transform: scale(1.2) rotate(10deg); }
-        .skill-category-tag { font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 0.75rem; display: block; }
-        .skill-percent { font-size: 0.88rem; font-weight: 600; color: var(--accent); }
-        .progress-track { width: 100%; height: 8px; background: var(--bg-tertiary); border-radius: 10px; overflow: hidden; }
-        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--grad-a), var(--grad-b)); border-radius: 10px; transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
-        @media (prefers-reduced-motion: reduce) { .skill-card { opacity: 1; transform: none; } .progress-fill { transition: none; } }
+
+        .skill-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .skill-card.hidden-skill {
+            display: none;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px var(--shadow-md);
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .skill-title i {
+            font-size: 1.35rem;
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover .skill-title i {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .skill-category-tag {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .skill-p ercent {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--grad-a), var(--grad-b));
+            border-radius: 10px;
+            transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .skill-card {
+                opacity: 1;
+                transform: none;
+            }
+
+            .progress-fill {
+                transition: none;
+            }
+        }
     </style>
 </head>
 
@@ -1332,7 +1475,8 @@
             <div class="filter-buttons" id="skillFilters" role="tablist" aria-label="Filter skills by category">
                 <button class="filter-btn active" data-filter="all">All <span class="filter-count">0</span></button>
                 <button class="filter-btn" data-filter="web">Web <span class="filter-count">0</span></button>
-                <button class="filter-btn" data-filter="programming">Programming <span class="filter-count">0</span></button>
+                <button class="filter-btn" data-filter="programming">Programming <span
+                        class="filter-count">0</span></button>
                 <button class="filter-btn" data-filter="tools">Tools <span class="filter-count">0</span></button>
             </div>
 
@@ -1344,7 +1488,9 @@
                         <div class="skill-title"><i class="fab fa-html5"></i> HTML5</div>
                         <span class="skill-percent">79%</span>
                     </div>
-                    <div class="progress-track"><div class="progress-fill"></div></div>
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
                 </div>
 
                 <div class="skill-card" data-category="web" data-progress="71%">
@@ -1353,7 +1499,9 @@
                         <div class="skill-title"><i class="fab fa-css3-alt"></i> CSS3 &amp; Responsive UI</div>
                         <span class="skill-percent">71%</span>
                     </div>
-                    <div class="progress-track"><div class="progress-fill"></div></div>
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
                 </div>
 
                 <div class="skill-card" data-category="web" data-progress="61%">
@@ -1362,7 +1510,9 @@
                         <div class="skill-title"><i class="fab fa-js"></i> JavaScript</div>
                         <span class="skill-percent">61%</span>
                     </div>
-                    <div class="progress-track"><div class="progress-fill"></div></div>
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
                 </div>
 
                 <!-- Programming Skills -->
@@ -1372,7 +1522,9 @@
                         <div class="skill-title"><i class="fas fa-code"></i> C Language</div>
                         <span class="skill-percent">72%</span>
                     </div>
-                    <div class="progress-track"><div class="progress-fill"></div></div>
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
                 </div>
 
                 <div class="skill-card" data-category="programming" data-progress="30%">
@@ -1381,7 +1533,9 @@
                         <div class="skill-title"><i class="fab fa-python"></i> Python Basics</div>
                         <span class="skill-percent">30%</span>
                     </div>
-                    <div class="progress-track"><div class="progress-fill"></div></div>
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
                 </div>
 
                 <!-- Tools -->
@@ -1391,7 +1545,9 @@
                         <div class="skill-title"><i class="fab fa-git-alt"></i> Git &amp; GitHub</div>
                         <span class="skill-percent">65%</span>
                     </div>
-                    <div class="progress-track"><div class="progress-fill"></div></div>
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
                 </div>
 
                 <div class="skill-card" data-category="tools" data-progress="44%">
@@ -1400,7 +1556,9 @@
                         <div class="skill-title"><i class="fas fa-robot"></i> AI Prompting &amp; Tools</div>
                         <span class="skill-percent">44%</span>
                     </div>
-                    <div class="progress-track"><div class="progress-fill"></div></div>
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1428,7 +1586,7 @@
                         <h3>GitHub</h3>
                         <p>Explore code &amp; learning repositories</p>
                         <div class="contact-actions">
-                            <a class="action-btn" href="#Projects">Projects</a>
+                            <a class="action-btn" href="https://ankit-kumar-dev01.github.io/My_Porfolio/">Projects</a>
                         </div>
                     </div>
 
